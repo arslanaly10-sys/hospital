@@ -43,6 +43,11 @@ The latest pass follows Anthropic's frontend-design skill (agenticskills.io/skil
 - **Type:** IBM Plex Sans and IBM Plex Sans Arabic, self-hosted in `assets/fonts/` under the SIL Open Font License (`OFL.txt`). One family covers both scripts, so the English and Arabic pages share a voice. Weights 400/500/600 only. The type scale steps are 17 / 21 / 36 / 60 px.
 - **Palette:** BIOX navy and teal: night `#071b25`, teal `#0b7268`, mint `#99e0ce`, paper `#f3f8f8` and slate `#496473`. Amber `#f6d58a` is used only for the "illustrative" label. The strip band uses `#020a15`, sampled from the BIOX screen.
 - **Page rhythm** (from the earlier Refero/Mercury pass): dark hero, then pale chapters, then a dark proof band (savings and criteria), then a dark close.
+- **Aceternity UI:** from Aceternity UI (ui.aceternity.com) the page uses the Timeline component, adapted for the pilot-stage list in the scope section and ported from React + Motion to plain JS (`assets/js/main.js`, `.timeline-fill` in the CSS).
+  - A 2px teal line fills down the track as the reader scrolls. It fades in over the first 10%, and each stage marker fills once the line reaches it.
+  - The scroll offsets are tuned for a short list, and the purple/blue gradient is replaced with BIOX teal.
+  - With reduced motion, or without JavaScript, the static timeline shows unchanged. Other Aceternity effects (beams, sparkles, parallax, glow cards) are left out for the same one-bold-element reason.
+  - Licence: the Aceternity licence permits use and modification in end products such as websites. It does not permit redistributing the component source on its own or reselling it, so only this adapted, site-specific version is in the repo.
 - **React Bits:** from React Bits (github.com/DavidHDev/react-bits) the page uses one component, CountUp in its count mode, ported to plain JS in `assets/js/main.js`.
   - It runs only when a visitor changes a value in the savings calculator, so the new hours and AED figures count to their result. This is motion that answers a person's action, the kind the design rules above allow.
   - Screen readers hear only the final sentence. With reduced motion, the result appears at once.

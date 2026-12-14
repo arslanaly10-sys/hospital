@@ -67,6 +67,39 @@
     updateCurrent();
   }
 
+  /* Pilot timeline progress: adapted from Aceternity UI's Timeline component (ui.aceternity.com/components/timeline,
+     used under the Aceternity licence for end products). Ported from React + Motion to plain JS: the fill height follows
+     scroll progress through the list, opacity fades in over the first 10%, and each stage marker fills once reached.
+     Offsets are tuned for a short list ("start 75%" to "end 55%" instead of "start 10%" to "end 50%").
+     Skipped under reduced motion; without JS the static timeline is unchanged. */
+  var timeline = document.querySelector(".timeline");
+  if (timeline && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    var fill = document.createElement("span");
+    fill.className = "timeline-fill";
+    fill.setAttribute("aria-hidden", "true");
+    timeline.appendChild(fill);
+    var stages = [].slice.call(timeline.children).filter(function (el) { return el.tagName === "LI"; });
+    var remPx = parseFloat(getComputedStyle(doc).fontSize) || 16;
+    var tlTicking = false;
+    var drawTimeline = function () {
+      tlTicking = false;
+      var vh = window.innerHeight, r = timeline.getBoundingClientRect();
+      var track = Math.max(0, r.height - 2.4 * remPx); // track runs from 0.8rem to 1.6rem above the bottom
+      var p = (0.75 * vh - r.top) / Math.max(r.height - 0.2 * vh, 1);
+      p = Math.min(1, Math.max(0, p));
+      fill.style.height = (p * track).toFixed(1) + "px";
+      fill.style.opacity = Math.min(1, p / 0.1).toFixed(2);
+      var reach = 0.8 * remPx + p * track;
+      stages.forEach(function (li) {
+        var dot = li.offsetTop + 0.35 * remPx + 0.42 * remPx; // marker centre
+        li.classList.toggle("is-reached", p > 0 && dot <= reach + 1);
+      });
+    };
+    window.addEventListener("scroll", function () { if (!tlTicking) { tlTicking = true; requestAnimationFrame(drawTimeline); } }, { passive: true });
+    window.addEventListener("resize", drawTimeline);
+    drawTimeline();
+  }
+
   /* Click-to-load Calendly scheduler (nothing is requested from Calendly until the visitor asks) */
   var loadBtn = document.getElementById("load-scheduler");
   var frameWrap = document.getElementById("scheduler-frame");

@@ -326,6 +326,14 @@ html[lang="ar"] .step::before { content: counter(step, arabic-indic); }
   border-radius: 50%; background: var(--bg); border: 2px solid var(--teal-700);
 }
 .timeline li.is-measure::before { background: var(--teal-700); box-shadow: 0 0 0 5px rgb(11 114 104 / 14%); }
+/* Scroll progress line, adapted from Aceternity UI's Timeline (ui.aceternity.com/components/timeline):
+   a 2px fill grows down the track as the reader scrolls, fading in over the first 10%; dots fill once reached. */
+.timeline-fill {
+  position: absolute; top: 0.8rem; inset-inline-start: calc(0.95rem - 0.5px); width: 2px; height: 0; border-radius: 2px;
+  background: linear-gradient(to top, var(--teal-700), rgb(11 114 104 / 55%) 70%, transparent);
+  pointer-events: none;
+}
+.timeline li.is-reached::before { background: var(--teal-700); }
 .timeline h3 { margin-bottom: 0.25rem; }
 .timeline p { margin: 0; color: var(--muted); font-size: 0.98rem; }
 .tag {
