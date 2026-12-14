@@ -25,6 +25,10 @@ assets/img/             BIOX images from the supplied brochure and deck (JPG plu
 docs/screenshots/       QA screenshots at desktop, tablet and mobile sizes, in both languages
 ```
 
+## Design
+
+The look follows the dark, product-led hero pattern of the Better Stack entry on supahero.io: a centred headline, the real product screenshot in a framed window, thin-bordered cards and a soft teal glow. It is adapted to BIOX's navy/teal palette. Better Stack's customer-logo strip is replaced with a row of pilot facts, because the page carries no endorsements. Everything is plain CSS gradients; there are no image, font or script dependencies.
+
 ## Content sources and decisions
 
 - The copy comes from the supplied BIOX Arabic brochure (5 pages) and hospital executive deck (15 slides), plus the agreed offer text.
