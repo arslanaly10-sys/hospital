@@ -96,15 +96,53 @@
     var fmt = function (n, d) {
       return new Intl.NumberFormat(isAr ? "ar-AE-u-nu-arab" : "en-AE", { maximumFractionDigits: d || 0 }).format(n);
     };
+    /* Count-up on change: count mode of the CountUp component from React Bits
+       (github.com/DavidHDev/react-bits, Copyright (c) 2026 David Haz, MIT + Commons Clause; see assets/js/LICENSE-react-bits.md).
+       Ported to plain JS: same easing (cubic-bezier .33,1,.68,1), screen readers get only the final sentence,
+       the moving digits are hidden from them, and reduced motion jumps straight to the result. */
+    var bezier = function (x1, y1, x2, y2) {
+      var at = function (t, a, b) { return 3 * a * t * (1 - t) * (1 - t) + 3 * b * t * t * (1 - t) + t * t * t; };
+      return function (x) {
+        if (x <= 0 || x >= 1) return x <= 0 ? 0 : 1;
+        var lo = 0, hi = 1, t = x;
+        for (var i = 0; i < 24; i++) { t = (lo + hi) / 2; if (at(t, x1, x2) < x) lo = t; else hi = t; }
+        return at(t, y1, y2);
+      };
+    };
+    var ease = bezier(0.33, 1, 0.68, 1);
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var countUp = function (el, to, digits, wrap) {
+      var from = el._value == null ? to : el._value;
+      if (el._raf) cancelAnimationFrame(el._raf);
+      el._value = to;
+      if (reduce || from === to) { el.textContent = wrap(fmt(to, digits)); return; }
+      var start = null, duration = 650;
+      var step = function (now) {
+        if (start === null) start = now;
+        var k = Math.min(1, (now - start) / duration);
+        el.textContent = wrap(fmt(from + (to - from) * ease(k), digits));
+        if (k < 1) el._raf = requestAnimationFrame(step); else el._raf = null;
+      };
+      el._raf = requestAnimationFrame(step);
+    };
+    var wrapHours = function (n) { return isAr ? n + " ساعة" : n + "\u00a0staff\u2011hours"; };
+    var wrapValue = function (n) { return isAr ? n + " درهم" : "AED\u00a0" + n; };
+    out.innerHTML = '<span class="visually-hidden"></span><span aria-hidden="true">' + (isAr
+      ? 'خلال ٩٠ يومًا: <strong class="count"></strong> من وقت الفريق، أي ما يعادل <strong class="count"></strong> من قيمة الوقت (مثال توضيحي، دون تكاليف التنفيذ).'
+      : 'Over 90 days: <strong class="count"></strong>, equivalent to <strong class="count"></strong> in staff capacity (illustrative, excludes implementation costs).') + "</span>";
+    var srText = out.firstChild;
+    var nums = out.querySelectorAll(".count");
     var update = function () {
       var strips = Math.max(0, parseFloat(form.strips.value) || 0);
       var mins = Math.max(0, parseFloat(form.minutes.value) || 0);
       var rate = Math.max(0, parseFloat(form.rate.value) || 0);
       var hours = (strips * mins * 90) / 60;
       var value = hours * rate;
-      out.innerHTML = isAr
-        ? "خلال ٩٠ يومًا: <strong>" + fmt(hours, 1) + " ساعة</strong> من وقت الفريق، أي ما يعادل <strong>" + fmt(value) + " درهم</strong> من قيمة الوقت (مثال توضيحي، دون تكاليف التنفيذ)."
-        : "Over 90 days: <strong>" + fmt(hours, 1) + " staff-hours</strong>, equivalent to <strong>AED " + fmt(value) + "</strong> in staff capacity (illustrative, excludes implementation costs).";
+      srText.textContent = isAr
+        ? "خلال ٩٠ يومًا: " + fmt(hours, 1) + " ساعة من وقت الفريق، أي ما يعادل " + fmt(value) + " درهم من قيمة الوقت (مثال توضيحي، دون تكاليف التنفيذ)."
+        : "Over 90 days: " + fmt(hours, 1) + " staff-hours, equivalent to AED " + fmt(value) + " in staff capacity (illustrative, excludes implementation costs).";
+      countUp(nums[0], hours, 1, wrapHours);
+      countUp(nums[1], value, 0, wrapValue);
     };
     form.addEventListener("input", update);
     form.addEventListener("submit", function (e) { e.preventDefault(); update(); });

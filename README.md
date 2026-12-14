@@ -43,6 +43,11 @@ The latest pass follows Anthropic's frontend-design skill (agenticskills.io/skil
 - **Type:** IBM Plex Sans and IBM Plex Sans Arabic, self-hosted in `assets/fonts/` under the SIL Open Font License (`OFL.txt`). One family covers both scripts, so the English and Arabic pages share a voice. Weights 400/500/600 only. The type scale steps are 17 / 21 / 36 / 60 px.
 - **Palette:** BIOX navy and teal: night `#071b25`, teal `#0b7268`, mint `#99e0ce`, paper `#f3f8f8` and slate `#496473`. Amber `#f6d58a` is used only for the "illustrative" label. The strip band uses `#020a15`, sampled from the BIOX screen.
 - **Page rhythm** (from the earlier Refero/Mercury pass): dark hero, then pale chapters, then a dark proof band (savings and criteria), then a dark close.
+- **React Bits:** from React Bits (github.com/DavidHDev/react-bits) the page uses one component, CountUp in its count mode, ported to plain JS in `assets/js/main.js`.
+  - It runs only when a visitor changes a value in the savings calculator, so the new hours and AED figures count to their result. This is motion that answers a person's action, the kind the design rules above allow.
+  - Screen readers hear only the final sentence. With reduced motion, the result appears at once.
+  - The rest of the library (animated backgrounds, cursor effects, scroll reveals) is left out, because it would break the one-bold-element rule.
+  - Licence: MIT + Commons Clause, copied to `assets/js/LICENSE-react-bits.md`. Use inside a website is permitted. Redistributing the components themselves, alone or ported, is not, which is why the library is not copied into this repo.
 
 CTAs follow patterns from cta.gallery:
 

@@ -364,6 +364,7 @@ html[lang="ar"] .step::before { content: counter(step, arabic-indic); }
 .try-form input:hover { border-color: rgb(153 224 206 / 50%); }
 .try-output { margin: 0; color: var(--text); }
 .try-output strong { color: var(--mint-200); }
+.try-output .count { font-variant-numeric: tabular-nums; }
 @media (max-width: 960px) { .calc-cols { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .calc { grid-template-columns: 1fr; } .calc-op { display: none; } .try-form { grid-template-columns: 1fr; } }
 
