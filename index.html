@@ -12,6 +12,7 @@
   <link rel="alternate" hreflang="en" href="./">
   <link rel="alternate" hreflang="ar" href="ar/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b2635'/%3E%3Cpath d='M4 17h6l3-7 4 13 3-6h8' fill='none' stroke='%2399e0ce' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/main.js" defer></script>
 </head>
@@ -21,8 +22,8 @@
   <header class="site-header theme-dark">
     <div class="announce">
       <div class="wrap announce-inner">
-        <p><span class="announce-tag">Proposed pilot</span> <span class="announce-long">90 days in one adult telemetry unit · For GCC hospitals, first pilot proposed in the UAE</span><span class="announce-short">90-day adult telemetry pilot</span></p>
-        <a class="announce-link" href="#scope">See the pilot scope <span aria-hidden="true">→</span></a>
+        <p><span class="announce-tag">Proposed pilot</span> <span class="announce-long">90 days in one adult telemetry unit for GCC hospitals, with the first pilot proposed in the UAE</span><span class="announce-short">90-day adult telemetry pilot</span></p>
+        <a class="announce-link" href="#scope">See the pilot scope</a>
       </div>
     </div>
     <div class="wrap header-inner">
@@ -53,51 +54,39 @@
   <main id="main">
     <!-- 1. Hero -->
     <section class="hero theme-dark" id="top" aria-labelledby="hero-title">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="wrap hero-center">
-        <p class="location-pill">For GCC hospitals · Proposed first pilot: UAE</p>
-        <p class="eyebrow">90-day adult telemetry pilot</p>
-        <h1 id="hero-title">Less time documenting ECG rhythm strips</h1>
-        <p class="lead">BIOX helps adult telemetry teams spend less time documenting ECG rhythm strips. In a 90-day pilot, we connect compatible existing bedside monitors to a digital review and documentation workflow while the hospital keeps its current monitoring and alarms in use.</p>
-        <div class="hero-actions">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Less time documenting ECG rhythm strips</h1>
+          <p class="lead">BIOX helps adult telemetry teams spend less time documenting ECG rhythm strips. In a 90-day pilot, we connect compatible existing bedside monitors to a digital review and documentation workflow while the hospital keeps its current monitoring and alarms in use.</p>
+          <div class="hero-actions">
           <a class="btn btn-accent ext" href="https://calendly.com/drjouria-bioxcorp/new-meeting" target="_blank" rel="noopener">Book a technical review<span class="visually-hidden"> (opens in a new tab)</span></a>
           <a class="btn btn-ghost" href="#scope">See the pilot scope</a>
         </div>
-        <p class="hero-sub">A 30-minute review with nursing, biomedical engineering and IT, or <a href="mailto:a.malik@bioxcorp.net">email BIOX</a>.</p>
-      </div>
-      <div class="wrap">
-        <figure class="hero-shot">
-          <div class="window">
-            <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-            <picture>
-              <source srcset="assets/img/biox-waveform-review.webp" type="image/webp">
-              <img src="assets/img/biox-waveform-review.jpg" width="1014" height="529" fetchpriority="high"
-                   alt="BIOX patient view showing plethysmograph, ECG lead II and arterial pressure waveforms with heart rate, blood pressure, respiratory rate, SpO2 and temperature values in a side panel.">
-            </picture>
-          </div>
-          <div class="hero-inset">
-            <picture>
-              <source srcset="assets/img/biox-strip-calipers.webp" type="image/webp">
-              <img src="assets/img/biox-strip-calipers.jpg" width="1022" height="359"
-                   alt="BIOX strip review screen: an ECG rhythm strip on a grid with caliper markers placed on the waveform.">
-            </picture>
-          </div>
-          <figcaption>BIOX software screens from BIOX product materials: patient waveform view and rhythm-strip calipers.</figcaption>
-        </figure>
-        <ul class="facts" aria-label="Pilot at a glance">
-            <li><strong>1 unit</strong>Adult telemetry, about 8–12 beds</li>
-            <li><strong>90 days</strong>of measurement after approved go-live</li>
-            <li><strong>Alarms unchanged</strong>Current monitoring stays in use</li>
-            <li><strong>No fee</strong>for the agreed BIOX pilot scope</li>
+          <p class="hero-sub">A 30-minute review with nursing, biomedical engineering and IT, or <a href="mailto:a.malik@bioxcorp.net">email BIOX</a>.</p>
+        </div>
+        <ul class="glance" aria-label="Pilot at a glance">
+          <li><strong>1 unit</strong> <span>Adult telemetry, about <span class="nowrap">8–12</span> beds</span></li>
+          <li><strong>90 days</strong> <span>of measurement after approved go-live</span></li>
+          <li><strong>Alarms unchanged</strong> <span>Current monitoring stays in use</span></li>
+          <li><strong>No fee</strong> <span>for the agreed BIOX pilot scope</span></li>
         </ul>
       </div>
+      <figure class="strip-band">
+        <div class="strip">
+          <picture>
+            <source srcset="assets/img/biox-strip-calipers.webp" type="image/webp">
+            <img src="assets/img/biox-strip-calipers.jpg" width="1022" height="359" fetchpriority="high"
+                 alt="BIOX strip review screen: an ECG rhythm strip on a grid with caliper markers placed on the waveform.">
+          </picture>
+        </div>
+        <figcaption class="wrap">BIOX strip review: calipers placed on a rhythm strip (from BIOX product materials).</figcaption>
+      </figure>
     </section>
 
     <!-- 2. Workflow -->
     <section class="theme-light" id="workflow" aria-labelledby="workflow-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">How it works</p>
           <h2 id="workflow-title">From the bedside monitor to the record, in one digital workflow</h2>
           <p class="lead">Review, measurement and approval happen in one place, replacing paper strips that are measured by hand, re-entered in the record, then sorted, handed over and archived.</p>
         </div>
@@ -126,11 +115,11 @@
         <div class="workflow-shots">
           <figure class="shot">
             <picture>
-              <source srcset="assets/img/biox-strip-calipers.webp" type="image/webp">
-              <img src="assets/img/biox-strip-calipers.jpg" width="1022" height="359" loading="lazy"
-                   alt="BIOX strip review screen: an ECG rhythm strip on a grid with caliper markers placed on the waveform and labelling buttons at the top left.">
+              <source srcset="assets/img/biox-waveform-review.webp" type="image/webp">
+              <img src="assets/img/biox-waveform-review.jpg" width="1014" height="529" loading="lazy"
+                   alt="BIOX patient view showing plethysmograph, ECG lead II and arterial pressure waveforms with heart rate, blood pressure, respiratory rate, SpO2 and temperature values in a side panel.">
             </picture>
-            <figcaption>Measuring intervals with calipers on a rhythm strip (BIOX software).</figcaption>
+            <figcaption>Patient waveform view in BIOX software.</figcaption>
           </figure>
           <figure class="shot">
             <picture>
@@ -148,7 +137,6 @@
     <section class="theme-light tone-white" id="scope" aria-labelledby="scope-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Pilot scope</p>
           <h2 id="scope-title">A defined 90-day pilot in one adult telemetry unit</h2>
           <p class="lead">Compatibility, costs and responsibilities are settled before signing. Go-live happens only after technical acceptance, training and the hospital's approval.</p>
         </div>
@@ -179,7 +167,7 @@
             <div class="card">
               <h3>What is in scope</h3>
               <ul class="check-list">
-                <li>One adult telemetry unit, about 8–12 beds (an initial estimate, confirmed during review)</li>
+                <li>One adult telemetry unit, about <span class="nowrap">8–12</span> beds (an initial estimate, confirmed during review)</li>
                 <li>One compatible bedside monitor family or gateway</li>
                 <li>Configuration, training and support for one documentation workflow</li>
                 <li>Baseline measurement before go-live, then 90 days of measurement after it</li>
@@ -202,7 +190,6 @@
     <section class="savings theme-dark" id="savings" aria-labelledby="savings-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Savings example</p>
           <h2 id="savings-title">What 1.5 minutes per strip could add up to</h2>
           <p class="lead">A worked example of staff capacity. During qualification it is replaced with the hospital's own baseline data.</p>
         </div>
@@ -253,19 +240,18 @@
     <section class="theme-dark proof-continue criteria-section" id="criteria" aria-labelledby="criteria-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Decision criteria</p>
           <h2 id="criteria-title">How the hospital decides at day 90</h2>
           <p class="lead">The hospital approves the criteria and baseline before go-live. Results are compared against equivalent shifts and reported from actual site data. The figures below are proposed targets, not promised outcomes.</p>
         </div>
         <div class="criteria">
           <article class="criterion">
             <h3>Documentation time</h3>
-            <span class="target">25% <small style="font-size:.55em;font-weight:600">proposed</small></span>
+            <span class="target">25% <small>proposed</small></span>
             <p>Proposed reduction in median documentation time per strip against the hospital-approved baseline.</p>
           </article>
           <article class="criterion">
             <h3>Digital adoption</h3>
-            <span class="target">≥ 80% <small style="font-size:.55em;font-weight:600">proposed</small></span>
+            <span class="target">≥ 80% <small>proposed</small></span>
             <p>Proposed share of eligible strips documented digitally.</p>
           </article>
           <article class="criterion">
@@ -285,7 +271,7 @@
           <div class="outcome"><span class="key">Extend</span><h3>Address open requirements</h3><p>Results are promising but specific requirements remain. Agree a time-boxed extension.</p></div>
           <div class="outcome"><span class="key">Close</span><h3>End the pilot cleanly</h3><p>Criteria are not met. Data is exported or deleted as the hospital directs, and access is removed.</p></div>
         </div>
-        <div class="split-2" style="margin-top:2rem">
+        <div class="split-2">
           <div class="card">
             <h3>What leadership receives</h3>
             <ul class="check-list">
@@ -307,7 +293,6 @@
       <div class="wrap">
         <div class="safety-grid">
           <div>
-            <p class="eyebrow">Safety and responsibilities</p>
             <h2 id="safety-title">Controls the hospital approves</h2>
             <p class="lead">Current monitoring and alarms continue. The hospital approves go-live and any resumption.</p>
             <ul class="check-list">
@@ -346,7 +331,6 @@
     <section class="theme-light tone-white" id="faq" aria-labelledby="faq-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">FAQ</p>
           <h2 id="faq-title">Questions from nursing, biomedical engineering and IT</h2>
         </div>
         <div class="faq">
@@ -393,7 +377,6 @@
       <div class="wrap">
         <div class="cta-card">
           <div class="cta-copy">
-            <p class="eyebrow">Next step</p>
             <h2 id="contact-title">Start with a 30-minute technical review</h2>
             <p class="lead">Bring nursing, biomedical engineering and IT. We'll review the unit, its devices and the current documentation workflow, and agree what can be measured.</p>
             <div class="contact-actions">
@@ -456,7 +439,7 @@
         <p>This page describes a proposed pilot. No hospital has approved or endorsed it. Pilot go-live is subject to each hospital's approvals and technical acceptance.</p>
         <p>Figures marked as proposed or illustrative are not guaranteed outcomes. Results are reported from actual site data.</p>
       </div>
-      <p>© 2026 BIOX · <a href="https://bioxcorp.net/" target="_blank" rel="noopener">bioxcorp.net<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      <p>© 2026 BIOX. <a href="https://bioxcorp.net/" target="_blank" rel="noopener">bioxcorp.net<span class="visually-hidden"> (opens in a new tab)</span></a></p>
     </div>
   </footer>
 </body>

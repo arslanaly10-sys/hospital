@@ -27,14 +27,22 @@ docs/screenshots/       QA screenshots at desktop, tablet and mobile sizes, in b
 
 ## Design
 
-The design system comes from Refero's style breakdown of Mercury (refero.design/styles), adapted to BIOX's navy/teal palette:
+The latest pass follows Anthropic's frontend-design skill (agenticskills.io/skills/frontend-design): ground the design in the subject, spend boldness in one place, and remove the habits that make a page look generated.
 
-- **Page rhythm:** dark navy framing (hero), then pale editorial chapters (workflow, scope, safety, FAQ), then a dark proof band (savings and decision criteria), then a continuous dark close (contact and footer).
-- **Type:** medium-weight headings (≈500) rather than heavy display type, and sentence-case section labels.
-- **Proof numerals:** savings results and decision targets get their own large numeral scale with short labels.
-- **Accent colour:** teal and mint only on small pill actions and links.
-- **Surfaces:** 12px tonal cards with hairline borders, no deep shadows. 128px chapter spacing, 32px gutters, ~1120px content width.
-- **Hero:** keeps the framed BIOX product capture from the earlier supahero.io (Better Stack) iteration.
+- **One bold element: the strip band.** The hero opens with the most recognisable thing in this subject, an ECG rhythm strip. The genuine BIOX caliper screen is set into a full-width band of ECG grid paper, drawn in CSS at the screen's own grid pitch, so the product merges into the page. On load the strip is drawn in once, left to right (the page's only automatic motion; it is skipped with reduced motion). No waveform is invented.
+- **Quiet everywhere else:**
+  - Left-aligned hero copy with a small "pilot at a glance" list instead of large stat numerals.
+  - No glow, fake window chrome or location pill.
+  - No eyebrow labels above headings.
+  - No "·" joins in meta text and no arrows appended to links. The ↗ on external buttons stays because it means "opens in a new tab".
+- **Structure carries meaning:**
+  - Numbered markers only where the content is a sequence: the workflow rail, the pilot timeline and the next steps.
+  - Decision criteria are a table (measure, proposed target, how it is reviewed).
+  - Outcomes and roles are columns under a rule.
+  - Cards are kept only for contained units: the scope and the savings panels.
+- **Type:** IBM Plex Sans and IBM Plex Sans Arabic, self-hosted in `assets/fonts/` under the SIL Open Font License (`OFL.txt`). One family covers both scripts, so the English and Arabic pages share a voice. Weights 400/500/600 only. The type scale steps are 17 / 21 / 36 / 60 px.
+- **Palette:** BIOX navy and teal: night `#071b25`, teal `#0b7268`, mint `#99e0ce`, paper `#f3f8f8` and slate `#496473`. Amber `#f6d58a` is used only for the "illustrative" label. The strip band uses `#020a15`, sampled from the BIOX screen.
+- **Page rhythm** (from the earlier Refero/Mercury pass): dark hero, then pale chapters, then a dark proof band (savings and criteria), then a dark close.
 
 CTAs follow patterns from cta.gallery:
 
@@ -62,7 +70,7 @@ Each section carries a `theme-dark` or `theme-light` class; all components read 
 
 ## Privacy
 
-- No analytics, cookies or third-party fonts (system font stacks only).
+- No analytics, cookies or third-party fonts. Fonts are self-hosted woff2 files.
 - "Book a technical review" opens Calendly in a new tab.
 - The inline scheduler in the contact section loads Calendly's iframe only after the visitor clicks "Show scheduler here".
 

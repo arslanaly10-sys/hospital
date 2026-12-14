@@ -12,6 +12,7 @@
   <link rel="alternate" hreflang="en" href="../">
   <link rel="alternate" hreflang="ar" href="./">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b2635'/%3E%3Cpath d='M4 17h6l3-7 4 13 3-6h8' fill='none' stroke='%2399e0ce' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="../assets/fonts/plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/styles.css">
   <script src="../assets/js/main.js" defer></script>
 </head>
@@ -21,8 +22,8 @@
   <header class="site-header theme-dark">
     <div class="announce">
       <div class="wrap announce-inner">
-        <p><span class="announce-tag">تجربة مقترحة</span> <span class="announce-long">٩٠ يومًا في وحدة مراقبة قلبية واحدة للبالغين · لمستشفيات دول الخليج، والتجربة الأولى المقترحة في الإمارات</span><span class="announce-short">تجربة لمدة ٩٠ يومًا للمراقبة القلبية</span></p>
-        <a class="announce-link" href="#scope">اطّلع على نطاق التجربة <span aria-hidden="true">←</span></a>
+        <p><span class="announce-tag">تجربة مقترحة</span> <span class="announce-long">٩٠ يومًا في وحدة مراقبة قلبية واحدة للبالغين، لمستشفيات دول الخليج، والتجربة الأولى المقترحة في الإمارات</span><span class="announce-short">تجربة لمدة ٩٠ يومًا للمراقبة القلبية</span></p>
+        <a class="announce-link" href="#scope">اطّلع على نطاق التجربة</a>
       </div>
     </div>
     <div class="wrap header-inner">
@@ -53,51 +54,39 @@
   <main id="main">
     <!-- ١. البداية -->
     <section class="hero theme-dark" id="top" aria-labelledby="hero-title">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="wrap hero-center">
-        <p class="location-pill">لمستشفيات دول الخليج · التجربة الأولى المقترحة: الإمارات</p>
-        <p class="eyebrow">تجربة لمدة ٩٠ يومًا في وحدة المراقبة القلبية للبالغين</p>
-        <h1 id="hero-title">وقت أقل لتوثيق شرائط نظم القلب</h1>
-        <p class="lead">تساعد <span lang="en">BIOX</span> فرق المراقبة القلبية للبالغين على تقليل الوقت المخصص لتوثيق شرائط نظم القلب. في تجربة لمدة ٩٠ يومًا، نربط أجهزة المراقبة القائمة المتوافقة بمسار رقمي للمراجعة والتوثيق، مع استمرار المستشفى في استخدام المراقبة والإنذارات الحالية.</p>
-        <div class="hero-actions">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">وقت أقل لتوثيق شرائط نظم القلب</h1>
+          <p class="lead">تساعد <span lang="en">BIOX</span> فرق المراقبة القلبية للبالغين على تقليل الوقت المخصص لتوثيق شرائط نظم القلب. في تجربة لمدة ٩٠ يومًا، نربط أجهزة المراقبة القائمة المتوافقة بمسار رقمي للمراجعة والتوثيق، مع استمرار المستشفى في استخدام المراقبة والإنذارات الحالية.</p>
+          <div class="hero-actions">
           <a class="btn btn-accent ext" href="https://calendly.com/drjouria-bioxcorp/new-meeting" target="_blank" rel="noopener">احجز مراجعة فنية<span class="visually-hidden"> (يفتح في علامة تبويب جديدة)</span></a>
           <a class="btn btn-ghost" href="#scope">اطّلع على نطاق التجربة</a>
         </div>
-        <p class="hero-sub">مراجعة لمدة ٣٠ دقيقة مع التمريض والهندسة الطبية وتقنيات المعلومات، أو <a href="mailto:a.malik@bioxcorp.net">راسل <span lang="en">BIOX</span></a>.</p>
-      </div>
-      <div class="wrap">
-        <figure class="hero-shot">
-          <div class="window">
-            <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-            <picture>
-              <source srcset="../assets/img/biox-waveform-review.webp" type="image/webp">
-              <img src="../assets/img/biox-waveform-review.jpg" width="1014" height="529" fetchpriority="high"
-                   alt="عرض المريض في BIOX: موجات تخطيط التحجم وتخطيط القلب والضغط الشرياني، مع قيم نبض القلب وضغط الدم ومعدل التنفس وتشبع الأكسجين والحرارة في لوحة جانبية.">
-            </picture>
-          </div>
-          <div class="hero-inset">
-            <picture>
-              <source srcset="../assets/img/biox-strip-calipers.webp" type="image/webp">
-              <img src="../assets/img/biox-strip-calipers.jpg" width="1022" height="359"
-                   alt="شاشة مراجعة الشرائط في BIOX: شريط نظم قلب على شبكة قياس مع علامات قياس موضوعة على الموجة.">
-            </picture>
-          </div>
-          <figcaption>شاشات من برنامج <span lang="en">BIOX</span> من مواد المنتج: عرض موجات المريض وقياس الشريط.</figcaption>
-        </figure>
-        <ul class="facts" aria-label="التجربة باختصار">
-            <li><strong>وحدة واحدة</strong>للبالغين، نحو ٨ إلى ١٢ سريرًا</li>
-            <li><strong>٩٠ يومًا</strong>من القياس بعد التشغيل المعتمد</li>
-            <li><strong>الإنذارات كما هي</strong>تستمر المراقبة الحالية</li>
-            <li><strong>دون رسوم</strong>لنطاق التجربة المتفق عليه</li>
+          <p class="hero-sub">مراجعة لمدة ٣٠ دقيقة مع التمريض والهندسة الطبية وتقنيات المعلومات، أو <a href="mailto:a.malik@bioxcorp.net">راسل <span lang="en">BIOX</span></a>.</p>
+        </div>
+        <ul class="glance" aria-label="التجربة باختصار">
+          <li><strong>وحدة واحدة</strong> <span>للبالغين، نحو <span class="nowrap">٨ إلى ١٢</span> سريرًا</span></li>
+          <li><strong>٩٠ يومًا</strong> <span>من القياس بعد التشغيل المعتمد</span></li>
+          <li><strong>الإنذارات كما هي</strong> <span>تستمر المراقبة الحالية</span></li>
+          <li><strong>دون رسوم</strong> <span>لنطاق التجربة المتفق عليه</span></li>
         </ul>
       </div>
+      <figure class="strip-band">
+        <div class="strip">
+          <picture>
+            <source srcset="../assets/img/biox-strip-calipers.webp" type="image/webp">
+            <img src="../assets/img/biox-strip-calipers.jpg" width="1022" height="359" fetchpriority="high"
+                 alt="شاشة مراجعة الشرائط في BIOX: شريط نظم قلب على شبكة قياس مع علامات قياس موضوعة على الموجة.">
+          </picture>
+        </div>
+        <figcaption class="wrap">مراجعة الشريط في <span lang="en">BIOX</span>: علامات القياس موضوعة على شريط نظم القلب (من مواد المنتج).</figcaption>
+      </figure>
     </section>
 
     <!-- ٢. سير العمل -->
     <section class="theme-light" id="workflow" aria-labelledby="workflow-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">كيف يعمل التوثيق الرقمي؟</p>
           <h2 id="workflow-title">من جهاز المراقبة إلى السجل في مسار رقمي واحد</h2>
           <p class="lead">مراجعة وقياس واعتماد في مسار واحد، بدلًا من قياس الشرائط الورقية يدويًا وإعادة إدخالها في السجل الطبي ثم فرزها وتسليمها وأرشفتها.</p>
         </div>
@@ -126,11 +115,11 @@
         <div class="workflow-shots">
           <figure class="shot">
             <picture>
-              <source srcset="../assets/img/biox-strip-calipers.webp" type="image/webp">
-              <img src="../assets/img/biox-strip-calipers.jpg" width="1022" height="359" loading="lazy"
-                   alt="شاشة مراجعة الشرائط في BIOX: شريط نظم قلب على شبكة قياس مع علامات قياس موضوعة على الموجة وأزرار تصنيف في الأعلى.">
+              <source srcset="../assets/img/biox-waveform-review.webp" type="image/webp">
+              <img src="../assets/img/biox-waveform-review.jpg" width="1014" height="529" loading="lazy"
+                   alt="عرض المريض في BIOX: موجات تخطيط التحجم وتخطيط القلب والضغط الشرياني، مع قيم نبض القلب وضغط الدم ومعدل التنفس وتشبع الأكسجين والحرارة في لوحة جانبية.">
             </picture>
-            <figcaption>قياس الفواصل على شريط النظم (برنامج <span lang="en">BIOX</span>).</figcaption>
+            <figcaption>عرض موجات المريض في برنامج <span lang="en">BIOX</span>.</figcaption>
           </figure>
           <figure class="shot">
             <picture>
@@ -148,7 +137,6 @@
     <section class="theme-light tone-white" id="scope" aria-labelledby="scope-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">نطاق التجربة</p>
           <h2 id="scope-title">تجربة محددة لمدة ٩٠ يومًا في وحدة مراقبة قلبية واحدة للبالغين</h2>
           <p class="lead">يُحسم التوافق والتكاليف والمسؤوليات قبل التوقيع. يبدأ التشغيل بعد القبول الفني والتدريب وموافقة المستشفى.</p>
         </div>
@@ -179,7 +167,7 @@
             <div class="card">
               <h3>ما يشمله النطاق</h3>
               <ul class="check-list">
-                <li>وحدة مراقبة قلبية واحدة للبالغين، نحو ٨ إلى ١٢ سريرًا (تقدير أولي يخضع للمراجعة)</li>
+                <li>وحدة مراقبة قلبية واحدة للبالغين، نحو <span class="nowrap">٨ إلى ١٢</span> سريرًا (تقدير أولي يخضع للمراجعة)</li>
                 <li>عائلة أجهزة مراقبة أو بوابة واحدة متوافقة</li>
                 <li>تهيئة وتدريب ودعم لمسار توثيق واحد</li>
                 <li>قياس خط الأساس قبل التشغيل، ثم ٩٠ يومًا من القياس بعده</li>
@@ -202,7 +190,6 @@
     <section class="savings theme-dark" id="savings" aria-labelledby="savings-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">مثال الوفر</p>
           <h2 id="savings-title">كم من الوقت قد يستعيده الفريق؟</h2>
           <p class="lead">مثال لقياس قيمة وقت الفريق، يُستبدل ببيانات المستشفى عند التأهيل.</p>
         </div>
@@ -253,19 +240,18 @@
     <section class="theme-dark proof-continue criteria-section" id="criteria" aria-labelledby="criteria-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">معايير القرار</p>
           <h2 id="criteria-title">كيف يتخذ المستشفى قراره في اليوم ٩٠</h2>
           <p class="lead">يعتمد المستشفى معايير القرار وخط الأساس قبل التشغيل، وتُقارن نوبات متكافئة. الأرقام أدناه أهداف مقترحة، وليست نتائج مضمونة، وتُعرض النتائج حسب البيانات الفعلية في الموقع.</p>
         </div>
         <div class="criteria">
           <article class="criterion">
             <h3>وقت التوثيق</h3>
-            <span class="target">٢٥٪ <small style="font-size:.55em;font-weight:600">مقترح</small></span>
+            <span class="target">٢٥٪ <small>مقترح</small></span>
             <p>خفض مقترح لوسيط وقت توثيق الشريط مقارنة بخط الأساس المعتمد.</p>
           </article>
           <article class="criterion">
             <h3>الاستخدام الرقمي</h3>
-            <span class="target">٨٠٪ <small style="font-size:.55em;font-weight:600">مقترح، على الأقل</small></span>
+            <span class="target">٨٠٪ <small>مقترح، على الأقل</small></span>
             <p>النسبة المقترحة من الشرائط المؤهلة التي تُوثّق رقميًا.</p>
           </article>
           <article class="criterion">
@@ -285,7 +271,7 @@
           <div class="outcome"><span class="key">التمديد</span><h3>استكمال المتطلبات المتبقية</h3><p>عندما تكون النتائج واعدة مع بقاء متطلبات محددة، يُتفق على تمديد محدد المدة.</p></div>
           <div class="outcome"><span class="key">الإغلاق</span><h3>إنهاء التجربة بشكل منظم</h3><p>عند عدم تحقق المعايير. تُصدَّر البيانات أو تُحذف بحسب توجيه المستشفى، ويُلغى الوصول.</p></div>
         </div>
-        <div class="split-2" style="margin-top:2rem">
+        <div class="split-2">
           <div class="card">
             <h3>ما الذي تستلمه الإدارة؟</h3>
             <ul class="check-list">
@@ -307,7 +293,6 @@
       <div class="wrap">
         <div class="safety-grid">
           <div>
-            <p class="eyebrow">السلامة والمسؤوليات</p>
             <h2 id="safety-title">ضوابط سلامة يعتمدها المستشفى</h2>
             <p class="lead">تستمر المراقبة والإنذارات الحالية. يوافق المستشفى على التشغيل والاستئناف.</p>
             <ul class="check-list">
@@ -346,7 +331,6 @@
     <section class="theme-light tone-white" id="faq" aria-labelledby="faq-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">الأسئلة الشائعة</p>
           <h2 id="faq-title">أسئلة من التمريض والهندسة الطبية وتقنيات المعلومات</h2>
         </div>
         <div class="faq">
@@ -393,7 +377,6 @@
       <div class="wrap">
         <div class="cta-card">
           <div class="cta-copy">
-            <p class="eyebrow">الخطوة التالية</p>
             <h2 id="contact-title">ابدأ بمراجعة فنية لمدة ٣٠ دقيقة</h2>
             <p class="lead">ندعو التمريض والهندسة الطبية وتقنيات المعلومات لمراجعة الوحدة والأجهزة ومسار التوثيق الحالي، وتحديد ما يمكن قياسه.</p>
             <div class="contact-actions">
@@ -456,7 +439,7 @@
         <p>تصف هذه الصفحة تجربة مقترحة. لم يعتمد أي مستشفى هذه التجربة أو يؤيدها. يخضع التشغيل لموافقات كل مستشفى وقبوله الفني.</p>
         <p>الأرقام الموصوفة بأنها مقترحة أو توضيحية ليست نتائج مضمونة. تُعرض النتائج حسب البيانات الفعلية في الموقع.</p>
       </div>
-      <p>© ٢٠٢٦ <span lang="en">BIOX</span> · <a href="https://bioxcorp.net/" target="_blank" rel="noopener" dir="ltr">bioxcorp.net</a></p>
+      <p>© ٢٠٢٦ <span lang="en">BIOX</span>. <a href="https://bioxcorp.net/" target="_blank" rel="noopener" dir="ltr">bioxcorp.net</a></p>
     </div>
   </footer>
 </body>
