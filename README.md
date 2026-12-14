@@ -36,6 +36,12 @@ The design system comes from Refero's style breakdown of Mercury (refero.design/
 - **Surfaces:** 12px tonal cards with hairline borders, no deep shadows. 128px chapter spacing, 32px gutters, ~1120px content width.
 - **Hero:** keeps the framed BIOX product capture from the earlier supahero.io (Better Stack) iteration.
 
+CTAs follow patterns from cta.gallery:
+
+- **Final CTA:** a split card (as on Front, Mollie and Crescent Cares), with copy, two pill actions and a factual reassurance line on one side and the BIOX clinician photo on the other. The reassurance line stands in for the star ratings some gallery examples use.
+- **After booking:** a three-step "what happens next" row (book, review together, written assessment), plus the click-to-load scheduler and direct email.
+- **Contextual prompts:** a short prompt after the savings example (use your own baseline) and one after the FAQ (email BIOX).
+
 Each section carries a `theme-dark` or `theme-light` class; all components read their colours from that theme's CSS variables.
 
 ## Content sources and decisions
