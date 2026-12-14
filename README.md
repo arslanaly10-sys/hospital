@@ -43,6 +43,11 @@ The latest pass follows Anthropic's frontend-design skill (agenticskills.io/skil
 - **Type:** IBM Plex Sans and IBM Plex Sans Arabic, self-hosted in `assets/fonts/` under the SIL Open Font License (`OFL.txt`). One family covers both scripts, so the English and Arabic pages share a voice. Weights 400/500/600 only. The type scale steps are 17 / 21 / 36 / 60 px.
 - **Palette:** BIOX navy and teal: night `#071b25`, teal `#0b7268`, mint `#99e0ce`, paper `#f3f8f8` and slate `#496473`. Amber `#f6d58a` is used only for the "illustrative" label. The strip band uses `#020a15`, sampled from the BIOX screen.
 - **Page rhythm** (from the earlier Refero/Mercury pass): dark hero, then pale chapters, then a dark proof band (savings and criteria), then a dark close.
+- **Magic UI:** from Magic UI (magicui.design, source at github.com/magicuidesign/magicui, MIT) the page uses Animated Beam, ported from React + Motion to plain JS.
+  - It drives a new data-path diagram under the workflow heading: bedside monitor → gateway or interface → BIOX → medical record. A note below it says alarms are not on this path, matching the offer and the FAQ.
+  - The diagram is an ordered list, so it reads correctly without CSS or JavaScript. The SVG beams are decorative and hidden from assistive tech.
+  - Adaptations: the original sweeps one gradient across the whole diagram on a loop. Here each link has its own gradient (the original stop layout, recoloured to BIOX teal), the links fire in sequence, and each box lights briefly as the pulse arrives.
+  - It plays once when the diagram comes into view, follows reading direction (right to left in Arabic, top to bottom on phones), and stays static under reduced motion.
 - **Aceternity UI:** from Aceternity UI (ui.aceternity.com) the page uses the Timeline component, adapted for the pilot-stage list in the scope section and ported from React + Motion to plain JS (`assets/js/main.js`, `.timeline-fill` in the CSS).
   - A 2px teal line fills down the track as the reader scrolls. It fades in over the first 10%, and each stage marker fills once the line reaches it.
   - The scroll offsets are tuned for a short list, and the purple/blue gradient is replaced with BIOX teal.

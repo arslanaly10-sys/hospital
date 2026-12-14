@@ -289,6 +289,26 @@ html[lang="ar"] .hero h1 { max-width: 18ch; line-height: 1.3; }
 }
 
 /* ---------- Workflow (pale chapter) ---------- */
+/* Data path: Animated Beam from Magic UI (magicui.design, MIT), ported to plain JS */
+.flow { position: relative; margin: 0 0 clamp(3.5rem, 7vw, 5rem); }
+.flow-nodes {
+  position: relative; z-index: 1; list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1.75rem, 4.5vw, 4rem);
+}
+.flow-node { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; transition: border-color .35s ease, box-shadow .35s ease; }
+.flow-node.is-lit { border-color: var(--teal-700); box-shadow: 0 0 0 4px rgb(11 114 104 / 14%); }
+.flow-node strong { display: block; font-weight: 500; color: var(--heading); }
+.flow-node span { display: block; margin-top: 0.2rem; font-size: 0.9rem; line-height: 1.45; color: var(--muted); }
+.flow-biox { border-color: var(--teal-700); box-shadow: inset 0 0 0 1px var(--teal-700); }
+.flow-svg { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: visible; }
+.flow-note {
+  margin: 1.5rem 0 0; padding-inline-start: 1rem; border-inline-start: 2px dashed rgb(16 53 73 / 25%);
+  max-width: 72ch; font-size: 0.95rem; color: var(--muted);
+}
+@media (max-width: 760px) {
+  .flow-nodes { grid-template-columns: 1fr; gap: 1.75rem; max-width: 26rem; }
+}
+
 .steps {
   list-style: none; margin: 0 0 clamp(3rem, 6vw, 4.5rem); padding: 0; counter-reset: step;
   display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 1.5rem;

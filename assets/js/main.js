@@ -100,6 +100,107 @@
     drawTimeline();
   }
 
+  /* Data path beam: Animated Beam from Magic UI (github.com/magicuidesign/magicui, MIT, Copyright (c) Magic UI),
+     ported from React + Motion to plain JS: a faint path plus a gradient beam with the original stop layout
+     (bright head, fading tail) travelling along it. Adapted for short links between boxes: each link has its own
+     gradient running edge to edge and the links fire in sequence, so one pulse travels monitor to record.
+     Plays once when the diagram comes into view instead of looping, lighting each box as the pulse arrives, follows reading direction (right to left
+     in Arabic, top to bottom when stacked), and is skipped under reduced motion. */
+  var flow = document.querySelector("[data-flow]");
+  if (flow && "ResizeObserver" in window) {
+    var NS = "http://www.w3.org/2000/svg";
+    var nodes = [].slice.call(flow.querySelectorAll(".flow-node"));
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "flow-svg");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    var defs = document.createElementNS(NS, "defs");
+    svg.appendChild(defs);
+    var links = [];
+    for (var n = 0; n < nodes.length - 1; n++) {
+      var grad = document.createElementNS(NS, "linearGradient");
+      grad.setAttribute("id", "flow-beam-" + n);
+      grad.setAttribute("gradientUnits", "userSpaceOnUse");
+      // original stop layout: bright head at the leading edge, body colour at 32.5%, fading tail
+      [["0", "#0b7268", "0"], ["0", "#0b7268", "1"], ["32.5%", "#19a08f", "1"], ["100%", "#3cc9b4", "0"]].forEach(function (st) {
+        var stop = document.createElementNS(NS, "stop");
+        stop.setAttribute("offset", st[0]); stop.setAttribute("stop-color", st[1]); stop.setAttribute("stop-opacity", st[2]);
+        grad.appendChild(stop);
+      });
+      defs.appendChild(grad);
+      var base = document.createElementNS(NS, "path");
+      base.setAttribute("stroke", "#0b7268"); base.setAttribute("stroke-opacity", "0.3");
+      base.setAttribute("stroke-width", "2"); base.setAttribute("stroke-linecap", "round"); base.setAttribute("fill", "none");
+      var beam = base.cloneNode();
+      beam.setAttribute("stroke", "url(#flow-beam-" + n + ")"); beam.setAttribute("stroke-opacity", "1");
+      beam.setAttribute("stroke-width", "2.5");
+      svg.appendChild(base); svg.appendChild(beam);
+      links.push({ a: nodes[n], b: nodes[n + 1], base: base, beam: beam, grad: grad, k: 0 });
+    }
+    flow.insertBefore(svg, flow.firstChild);
+    // position the band of one link: k = 0 parked before the link, k = 1 fully past it
+    var setBand = function (l, k) {
+      l.k = k;
+      var band = l.len * 0.7, lead = l.s + l.dir * ((l.len + band) * k - 2), tail = lead - l.dir * band;
+      var o = l.axis === "x" ? ["x1", "x2", "y1", "y2"] : ["y1", "y2", "x1", "x2"];
+      l.grad.setAttribute(o[0], lead); l.grad.setAttribute(o[1], tail);
+      l.grad.setAttribute(o[2], l.cross); l.grad.setAttribute(o[3], l.cross);
+    };
+    var layoutFlow = function () {
+      var c = flow.getBoundingClientRect();
+      svg.setAttribute("width", c.width); svg.setAttribute("height", c.height);
+      svg.setAttribute("viewBox", "0 0 " + c.width + " " + c.height);
+      links.forEach(function (l) {
+        var a = l.a.getBoundingClientRect(), b = l.b.getBoundingClientRect();
+        var ax = a.left - c.left, ay = a.top - c.top, bx = b.left - c.left, by = b.top - c.top;
+        var horizontal = Math.abs((bx + b.width / 2) - (ax + a.width / 2)) >= Math.abs((by + b.height / 2) - (ay + a.height / 2));
+        var sx, sy, ex, ey;
+        if (horizontal) {
+          var rtl = bx < ax; // Arabic reads right to left
+          sx = rtl ? ax : ax + a.width; ex = rtl ? bx + b.width : bx;
+          sy = ey = ay + a.height / 2;
+          l.axis = "x"; l.s = sx; l.dir = rtl ? -1 : 1; l.len = Math.abs(ex - sx); l.cross = sy;
+        } else {
+          sx = ex = ax + Math.min(a.width, b.width) / 2;
+          sy = ay + a.height; ey = by;
+          l.axis = "y"; l.s = sy; l.dir = 1; l.len = Math.abs(ey - sy); l.cross = sx;
+        }
+        var d = "M " + sx + "," + sy + " L " + ex + "," + ey;
+        l.base.setAttribute("d", d); l.beam.setAttribute("d", d);
+        setBand(l, l.k);
+      });
+    };
+    new ResizeObserver(layoutFlow).observe(flow);
+    layoutFlow();
+    var motionOk = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    if (motionOk && "IntersectionObserver" in window) {
+      var inOut = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+      var playBeam = function () {
+        var start = null, each = 1100, step = 950; // one link at a time, overlapping slightly
+        var light = function (el) { el.classList.add("is-lit"); setTimeout(function () { el.classList.remove("is-lit"); }, 700); };
+        light(links[0].a);
+        var frame = function (now) {
+          if (start === null) start = now;
+          var t = now - start, done = true;
+          links.forEach(function (l, i) {
+            var k = Math.min(1, Math.max(0, (t - i * step) / each));
+            if (k < 1) done = false;
+            var e = inOut(k);
+            setBand(l, e);
+            // the box lights as the pulse head arrives at it
+            if (!l.arrived && (l.len + l.len * 0.7) * e - 2 >= l.len) { l.arrived = true; light(l.b); }
+          });
+          if (!done) requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+      };
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { io.disconnect(); playBeam(); }
+      }, { threshold: 0.6 });
+      io.observe(flow);
+    }
+  }
+
   /* Click-to-load Calendly scheduler (nothing is requested from Calendly until the visitor asks) */
   var loadBtn = document.getElementById("load-scheduler");
   var frameWrap = document.getElementById("scheduler-frame");
