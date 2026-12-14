@@ -42,6 +42,13 @@ CTAs follow patterns from cta.gallery:
 - **After booking:** a three-step "what happens next" row (book, review together, written assessment), plus the click-to-load scheduler and direct email.
 - **Contextual prompts:** a short prompt after the savings example (use your own baseline) and one after the FAQ (email BIOX).
 
+The header follows patterns from navbar.gallery:
+
+- **Announcement bar** (as on Clerk, Evervault and Neon): states the proposed 90-day pilot and links to the scope. It scrolls away, leaving the main bar sticky. Phones get a shorter version.
+- **Contained pill nav** (as on Evervault and Koyeb): section links sit in one pill group. The section in view is highlighted and marked with `aria-current="location"`.
+- **One primary action** (as on Ease Health): "Book a technical review", with the language switch beside it.
+- **Full-screen mobile menu** (navbar.gallery's "Full Screen" type): large links with Book and Email buttons. While it is open, keyboard focus stays inside it, Esc closes it and the page behind does not scroll. Without JavaScript the links show as a plain list.
+
 Each section carries a `theme-dark` or `theme-light` class; all components read their colours from that theme's CSS variables.
 
 ## Content sources and decisions

@@ -6,23 +6,65 @@
   doc.classList.remove("no-js");
   var isAr = doc.lang === "ar";
 
-  /* Mobile navigation */
+  /* Full-screen mobile menu: focus stays inside while open, Esc closes, page behind does not scroll */
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("primary-nav");
   if (toggle && nav) {
-    var close = function (returnFocus) {
-      nav.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
-      if (returnFocus) toggle.focus();
+    var toggleText = toggle.querySelector(".nav-toggle-text");
+    var labels = { open: isAr ? "إغلاق" : "Close", closed: toggleText ? toggleText.textContent : "Menu" };
+    var isOpen = function () { return toggle.getAttribute("aria-expanded") === "true"; };
+    var focusables = function () {
+      return [].slice.call(nav.querySelectorAll("a[href], button")).filter(function (el) { return el.offsetParent !== null; });
     };
-    toggle.addEventListener("click", function () {
-      var open = toggle.getAttribute("aria-expanded") === "true";
-      if (open) { close(false); } else { nav.classList.add("is-open"); toggle.setAttribute("aria-expanded", "true"); }
-    });
-    nav.addEventListener("click", function (e) { if (e.target.closest("a")) close(false); });
+    var header = document.querySelector(".site-header");
+    var setOpen = function (open, returnFocus) {
+      if (open && header) doc.style.setProperty("--menu-top", Math.round(header.getBoundingClientRect().bottom) + "px");
+      nav.classList.toggle("is-open", open);
+      document.body.classList.toggle("nav-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (toggleText) toggleText.textContent = open ? labels.open : labels.closed;
+      if (open) { var f = focusables(); if (f.length) f[0].focus(); }
+      else if (returnFocus) { toggle.focus(); }
+    };
+    toggle.addEventListener("click", function () { setOpen(!isOpen(), true); });
+    nav.addEventListener("click", function (e) { if (isOpen() && e.target.closest("a")) setOpen(false, false); });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") close(true);
+      if (!isOpen()) return;
+      if (e.key === "Escape") { setOpen(false, true); return; }
+      if (e.key !== "Tab") return;
+      // cycle through the open menu plus the header controls that stay visible (language link, close button)
+      var actions = [].slice.call(document.querySelectorAll(".header-actions a[href], .header-actions button"))
+        .filter(function (el) { return el.offsetParent !== null; });
+      var items = focusables().concat(actions);
+      var first = items[0], last = items[items.length - 1];
+      if (items.indexOf(document.activeElement) === -1) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
+    var mq = window.matchMedia("(min-width: 1181px)");
+    var onMq = function () { if (mq.matches && isOpen()) setOpen(false, false); };
+    if (mq.addEventListener) mq.addEventListener("change", onMq); else if (mq.addListener) mq.addListener(onMq);
+  }
+
+  /* Current-section highlight in the nav (by scroll position, so it is right after jumps and smooth scrolls) */
+  var navLinks = [].slice.call(document.querySelectorAll('.nav-pill a[href^="#"]'));
+  if (navLinks.length) {
+    var targets = navLinks.map(function (a) { return { link: a, el: document.getElementById(a.getAttribute("href").slice(1)) }; })
+      .filter(function (t) { return t.el; });
+    var ticking = false;
+    var updateCurrent = function () {
+      ticking = false;
+      var line = window.innerHeight * 0.4;
+      var current = null;
+      targets.forEach(function (t) { if (t.el.getBoundingClientRect().top <= line) current = t; });
+      if (current && current.el.getBoundingClientRect().bottom < line) current = null;
+      targets.forEach(function (t) {
+        if (t === current) t.link.setAttribute("aria-current", "location"); else t.link.removeAttribute("aria-current");
+      });
+    };
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(updateCurrent); } }, { passive: true });
+    window.addEventListener("resize", updateCurrent);
+    updateCurrent();
   }
 
   /* Click-to-load Calendly scheduler (nothing is requested from Calendly until the visitor asks) */
