@@ -27,7 +27,16 @@ docs/screenshots/       QA screenshots at desktop, tablet and mobile sizes, in b
 
 ## Design
 
-The look follows the dark, product-led hero pattern of the Better Stack entry on supahero.io: a centred headline, the real product screenshot in a framed window, thin-bordered cards and a soft teal glow. It is adapted to BIOX's navy/teal palette. Better Stack's customer-logo strip is replaced with a row of pilot facts, because the page carries no endorsements. Everything is plain CSS gradients; there are no image, font or script dependencies.
+The design system comes from Refero's style breakdown of Mercury (refero.design/styles), adapted to BIOX's navy/teal palette:
+
+- **Page rhythm:** dark navy framing (hero), then pale editorial chapters (workflow, scope, safety, FAQ), then a dark proof band (savings and decision criteria), then a continuous dark close (contact and footer).
+- **Type:** medium-weight headings (≈500) rather than heavy display type, and sentence-case section labels.
+- **Proof numerals:** savings results and decision targets get their own large numeral scale with short labels.
+- **Accent colour:** teal and mint only on small pill actions and links.
+- **Surfaces:** 12px tonal cards with hairline borders, no deep shadows. 128px chapter spacing, 32px gutters, ~1120px content width.
+- **Hero:** keeps the framed BIOX product capture from the earlier supahero.io (Better Stack) iteration.
+
+Each section carries a `theme-dark` or `theme-light` class; all components read their colours from that theme's CSS variables.
 
 ## Content sources and decisions
 
